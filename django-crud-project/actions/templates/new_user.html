@@ -1,0 +1,38 @@
+{% extends "basepage.html"  %}
+{% block content %}
+<form method="POST">
+    <div style="margin-top:7px; background-color: rgb(207, 204, 204);" class="container jumbotron">
+        <div style="margin-bottom: 30px;">
+            <strong
+                style="font-family:sans-serif; font-size: 40px; color: red; border-bottom: 6px solid red; padding: 4px;">
+                Sign in
+            </strong>
+        </div>
+        <p class="lead">Please Enter Your Details Below.</p>
+
+        <hr class="my-4">
+
+        <div style="margin-bottom: 30px;">
+            {% csrf_token %}
+            {{ form.as_p }}
+        </div>
+
+        <input class="btn btn-dark" type="submit" value="Submit">
+
+        <div style="margin-top: 20px; margin-left: 20px;">
+            <a href="/home/update/">
+                {% if messages %}
+                {% for message in messages %}
+                <!-- <h2 style=" border: 3px solid red; border-radius: 11px; width: fit-content;">{{message}}</h2> -->
+                <h3>
+                    <span class="badge badge-danger">
+                        {{message}}
+                    </span>
+                </h3>
+                {% endfor %}
+                {% endif %}
+            </a>
+        </div>
+    </div>
+</form>
+{% endblock content %}
